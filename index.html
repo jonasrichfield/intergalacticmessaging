@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- FIX FOR ERROR 153: This tells YouTube the request is legitimate -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>INCOMING TRANSMISSION // ENCRYPTED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #050505;
+            color: #00ffcc;
+            overflow: hidden;
+        }
+
+        /* CRT Scanline Effect */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            position: fixed;
+            pointer-events: none;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 50;
+        }
+
+        /* Flicker Animation */
+        @keyframes flicker {
+            0% { opacity: 0.9; }
+            5% { opacity: 0.8; }
+            10% { opacity: 0.95; }
+            15% { opacity: 0.6; }
+            20% { opacity: 0.9; }
+            100% { opacity: 0.9; }
+        }
+        .flicker { animation: flicker 4s infinite; }
+
+        /* Glitch Text Effect */
+        .glitch-wrapper { position: relative; }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(3px, 9999px, 12px, 0); }
+            50% { clip: rect(89px, 9999px, 95px, 0); }
+            100% { clip: rect(10px, 9999px, 80px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(20px, 9999px, 60px, 0); }
+            50% { clip: rect(5px, 9999px, 30px, 0); }
+            100% { clip: rect(70px, 9999px, 10px, 0); }
+        }
+
+        /* Starfield Background */
+        .stars {
+            width: 1px; height: 1px;
+            background: transparent;
+            box-shadow: 1744px 122px #FFF , 134px 1321px #FFF , 92px 859px #FFF;
+            animation: animStar 50s linear infinite;
+        }
+        @keyframes animStar { from { transform: translateY(0px); } to { transform: translateY(-2000px); } }
+
+        .btn-hover:hover {
+            box-shadow: 0 0 15px #00ffcc, inset 0 0 10px #00ffcc;
+            text-shadow: 0 0 5px #fff;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center selection:bg-cyan-500 selection:text-black">
+
+    <!-- Background Elements -->
+    <div class="scanlines"></div>
+    <div class="stars fixed inset-0 z-0"></div>
+    
+    <!-- Main Interface Container -->
+    <div class="relative z-10 w-full max-w-4xl p-4 md:p-8">
+        
+        <!-- Border Frame -->
+        <div class="border border-cyan-500/30 bg-black/80 backdrop-blur-sm p-1 relative rounded-lg shadow-[0_0_20px_rgba(0,255,204,0.1)]">
+            
+            <!-- Corner Accents -->
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyan-400"></div>
+            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyan-400"></div>
+            <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyan-400"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyan-400"></div>
+
+            <!-- Header -->
+            <div class="flex justify-between items-end mb-4 border-b border-cyan-900/50 pb-2 px-4 pt-4">
+                <div>
+                    <h1 class="text-xs md:text-sm text-cyan-700 tracking-[0.2em] uppercase">Secure Channel // 892-Alpha</h1>
+                    <div class="glitch-wrapper">
+                        <h2 class="text-xl md:text-3xl font-bold uppercase glitch" data-text="Incoming Transmission">Incoming Transmission</h2>
+                    </div>
+                </div>
+                <div class="text-right hidden md:block">
+                    <div class="text-xs text-cyan-600">ORIGIN: SECTOR 627 (EARTH)</div>
+                    <div class="text-xs text-red-500 animate-pulse">STATUS: URGENT</div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div id="terminal-content" class="relative aspect-video bg-black border border-cyan-900/50 overflow-hidden group">
+                
+                <!-- Initial Lock Screen (Click to Play) -->
+                <div id="lock-screen" class="absolute inset-0 flex flex-col items-center justify-center bg-black/90 z-20 transition-opacity duration-1000">
+                    <div class="text-center space-y-6">
+                        <div class="w-16 h-16 md:w-24 md:h-24 border-2 border-cyan-500 rounded-full flex items-center justify-center mx-auto animate-spin-slow shadow-[0_0_15px_rgba(0,255,204,0.3)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 md:w-12 md:h-12 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.131A8 8 0 008 8m0 0a8 8 0 00-8 8c0 2.472.345 4.865.99 7.131M8 8a8 8 0 004 7m4 0a8 8 0 00-4-7m-6 8a4 4 0 004-4 4 4 0 00-4 4z" />
+                            </svg>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <p class="text-cyan-300 text-sm tracking-widest uppercase flicker">Encrypted Signal Detected</p>
+                            <p class="text-xs text-cyan-700">Size: 42.1 TB // Encryption: Quantum-7</p>
+                        </div>
+
+                        <button onclick="decryptAndPlay()" class="btn-hover mt-4 px-8 py-3 border border-cyan-500 bg-cyan-900/20 text-cyan-400 uppercase tracking-widest text-sm hover:bg-cyan-500 hover:text-black transition-all duration-300">
+                            [ DECRYPT MESSAGE ]
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Iframe (Hidden initially) -->
+                <div id="video-container" class="w-full h-full opacity-0 transition-opacity duration-1000 relative">
+                    <!-- The iframe src will be injected by JS to ensure autoplay works after interaction -->
+                    <div id="player-placeholder" class="w-full h-full bg-black"></div>
+                    
+                    <!-- Fallback Link (Always visible if video fails) -->
+                    <a href="https://youtu.be/bKwfLj2Ivlo" target="_blank" id="fallback-link" class="hidden absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-900/80 border border-red-500 text-red-200 px-6 py-4 rounded text-center z-50 backdrop-blur-md">
+                        <div class="text-xl font-bold mb-2">⚠ SIGNAL JAMMED</div>
+                        <div class="text-xs mb-4">EARTH PROTOCOLS BLOCKING FEED</div>
+                        <span class="bg-red-500 text-black px-4 py-2 text-xs font-bold uppercase hover:bg-white transition-colors">
+                            [ CLICK TO OVERRIDE ]
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Overlay UI (Decoration) -->
+                <div class="absolute top-4 left-4 text-[10px] text-cyan-500/50 pointer-events-none z-40">
+                    REC ● [00:00:00:00]
+                </div>
+                <div class="absolute bottom-4 right-4 text-[10px] text-cyan-500/50 pointer-events-none z-40">
+                    TRANSMISSION_ID: JULES_2023
+                </div>
+            </div>
+
+            <!-- Terminal Logs / Footer -->
+            <div class="mt-4 font-mono text-xs md:text-sm h-24 overflow-y-auto text-cyan-600/80 p-2 border-t border-cyan-900/30" id="console-log">
+                <p>> System initialized...</p>
+                <p>> Scanning local sector...</p>
+                <p>> Artifacts detected: 0</p>
+                <p>> Socks missing: CONFIRMED</p>
+            </div>
+        </div>
+        
+        <p class="text-center text-[10px] text-gray-600 mt-4 uppercase tracking-[0.3em]">
+            Department of Extraterrestrial Affairs // Clearance Level 4
+        </p>
+    </div>
+
+    <script>
+        // Typing effect for the console log
+        const logContainer = document.getElementById('console-log');
+        const messages = [
+            "> Attempting handshake protocol...",
+            "> Connection established with source.",
+            "> Warning: Timeline unstable.",
+            "> Downloading visual data...",
+            "> Decryption key: S.T.E.V.E.N.",
+            "> Ready to display."
+        ];
+
+        let msgIndex = 0;
+        
+        function addLog(text) {
+            const p = document.createElement('p');
+            p.innerText = text;
+            p.className = "text-cyan-400";
+            logContainer.appendChild(p);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        // Simulate terminal activity on load
+        const interval = setInterval(() => {
+            if (msgIndex < messages.length) {
+                const p = document.createElement('p');
+                p.innerText = messages[msgIndex];
+                logContainer.appendChild(p);
+                logContainer.scrollTop = logContainer.scrollHeight;
+                msgIndex++;
+            } else {
+                clearInterval(interval);
+            }
+        }, 800);
+
+        function decryptAndPlay() {
+            const lockScreen = document.getElementById('lock-screen');
+            const videoContainer = document.getElementById('video-container');
+            const playerPlaceholder = document.getElementById('player-placeholder');
+            const fallbackLink = document.getElementById('fallback-link');
+            
+            // 1. Terminal effect
+            addLog("> USER AUTHORIZATION ACCEPTED.");
+            addLog("> DECRYPTING...");
+            addLog("> BYPASSING EARTH FIREWALLS...");
+
+            // 2. Glitch out the lock screen
+            lockScreen.style.animation = "flicker 0.2s infinite";
+            
+            setTimeout(() => {
+                // 3. Hide lock screen
+                lockScreen.style.display = 'none';
+                videoContainer.classList.remove('opacity-0');
+                
+                // 4. Inject YouTube Iframe with FIXES for Error 153
+                // - Changed to youtube-nocookie.com (often less strict)
+                // - Added referrerPolicy attribute
+                // - Added origin parameter
+                // - Removed modestbranding/rel in case they conflict, kept simple
+                const videoId = 'bKwfLj2Ivlo';
+                const origin = window.location.origin;
+                
+                playerPlaceholder.innerHTML = `
+                    <iframe 
+                        width="100%" 
+                        height="100%" 
+                        src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&controls=1" 
+                        title="Intergalactic Message" 
+                        frameborder="0" 
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                `;
+                
+                // Show fallback link after 3 seconds just in case it still fails visually
+                // This is a safety net for users with strict blockers
+                setTimeout(() => {
+                    addLog("> CHECKING SIGNAL INTEGRITY...");
+                    fallbackLink.classList.remove('hidden'); 
+                    fallbackLink.classList.add('flex', 'flex-col', 'items-center', 'justify-center');
+                    // Hide the fallback if the video is actually playing? 
+                    // Hard to detect cross-origin, so we leave it as an overlay option "in case of failure"
+                    // We'll make it small initially or show it only if the user hovers or after a delay
+                    fallbackLink.style.opacity = '0';
+                    setTimeout(() => fallbackLink.style.opacity = '1', 2000); // Fade in the "Override" button slowly
+                }, 2000);
+
+                addLog("> PLAYBACK INITIATED.");
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
